@@ -1,4 +1,4 @@
-import * as RickAndMortyControllers from '../controllers/office.controllers';
+import * as RickAndMortyControllers from '../controllers/rickandmorty.controllers';
 import { Router } from 'express';
 
 const router = Router();

@@ -1,4 +1,4 @@
-import * as RickAndMortyService from '../services/office.services';
+import * as RickAndMortyService from '../services/rickandmorty';
 import { Request, Response } from 'express';
 
 

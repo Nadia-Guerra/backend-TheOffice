@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 import express from 'express';
 import cors from 'cors';
-import RickAndMortyRoutes from './routes/office.routes';
+import RickAndMortyRoutes from './routes/rickandmorty';
 
 
 const app = express();
