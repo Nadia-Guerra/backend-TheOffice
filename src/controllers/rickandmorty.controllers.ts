@@ -1,10 +1,12 @@
-import * as RickAndMortyService from '../services/rickandmorty';
+import * as RickAndMortyService from '../services/rickandmorty.services';
 import { Request, Response } from 'express';
+
 
 
 export const getCharacters = async (req:Request, res:Response) => {
     try{
-        const characters = await RickAndMortyService.getAllCharacters();
+        const page = req.query.page || 1;
+        const characters = await RickAndMortyService.getAllCharacters(Number(page));
         res.json(characters);
 
     }catch(error){
@@ -31,7 +33,8 @@ export const getCharacterById = async (req:Request, res:Response) => {
 
 export const getEpisodes = async (req:Request, res:Response) => {
     try{
-        const episodes = await RickAndMortyService.getAllEpisodes();
+        const page = req.query.page || 1;
+        const episodes = await RickAndMortyService.getAllEpisodes(Number(page));
         res.json(episodes);
 
     }catch(error){
@@ -44,7 +47,8 @@ export const getEpisodes = async (req:Request, res:Response) => {
 
 export const getLocations = async (req:Request, res:Response) => {
     try{
-        const locations = await RickAndMortyService.getAllLocations();
+        const page = req.query.page || 1;
+        const locations = await RickAndMortyService.getAllLocations(Number(page));
         res.json(locations);
 
     }catch(error){

@@ -1,8 +1,8 @@
 
 const API_URL = process.env.RICK_AND_MORTY_API_URL;
 
-export const getAllCharacters = async () => {
-  const response = await fetch(`${API_URL}/character`);
+export const getAllCharacters = async (page:number) => {
+  const response = await fetch(`${API_URL}/character?page=${page}`);
   if (!response.ok) throw new Error(`Error: ${response.status}`);
   return await response.json();
 };
@@ -19,8 +19,8 @@ export const getCharacterById = async (id: number) => {
 
 };
 
-export const getAllEpisodes = async () => {
-  const response = await fetch(`${API_URL}/episode`);
+export const getAllEpisodes = async (page:number) => {
+  const response = await fetch(`${API_URL}/episode?page=${page}`);
 
   if (!response.ok) {
     throw new Error(`Error al contactar RickAndMortyAPI: ${response.status}`);
@@ -30,8 +30,8 @@ export const getAllEpisodes = async () => {
 };
 
 
-export const getAllLocations = async () => {
-  const response = await fetch(`${API_URL}/location`);
+export const getAllLocations = async (page:number) => {
+  const response = await fetch(`${API_URL}/location?page=${page}`);
 
   if (!response.ok) {
     throw new Error(`Error al contactar RickAndMortyAPI: ${response.status}`);
@@ -40,17 +40,6 @@ export const getAllLocations = async () => {
   return await response.json();
 };
 
-
-// export const getAllSeasons = async () => {
-//   const response = await fetch(`${THE_OFFICE_API_URL}/seasons`);
-
-//   if (!response.ok) {
-//     throw new Error(`Error al contactar TheOfficeAPI: ${response.status}`);
-//   }
-
-//   const data = await response.json();
-//   return data;
-// };
 
 
 
